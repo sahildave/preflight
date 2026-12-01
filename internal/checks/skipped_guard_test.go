@@ -18,7 +18,7 @@ func allChecksForGuard() []Check {
 		SecurityHeadersCheck{}, SSLCheck{}, WWWRedirectCheck{}, EmailAuthCheck{},
 		SecretScanCheck{}, EnvParityCheck{}, HealthCheck{}, StripeWebhookCheck{},
 		VulnerabilityCheck{}, DebugStatementsCheck{}, ErrorPagesCheck{},
-		ImageOptimizationCheck{}, LegalPagesCheck{}, FaviconCheck{},
+		ImageOptimizationCheck{}, LegalPagesCheck{}, SupportPageCheck{}, FaviconCheck{},
 		RobotsTxtCheck{}, SitemapCheck{}, LLMsTxtCheck{}, AdsTxtCheck{},
 		HumansTxtCheck{}, LicenseCheck{},
 	}

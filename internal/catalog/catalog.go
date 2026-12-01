@@ -65,6 +65,7 @@ var Checks = []Check{
 	{ID: "image_optimization", Category: "PERF", Group: "Code Quality & Performance"},
 
 	{ID: "legal_pages", Category: "LEGAL", Group: "Legal & Compliance"},
+	{ID: "support_page", Category: "LEGAL", Group: "Legal & Compliance"},
 
 	{ID: "favicon", Category: "ICONS", Group: "Web Standard Files"},
 	{ID: "robots_txt", Category: "FILES", Group: "Web Standard Files"},
