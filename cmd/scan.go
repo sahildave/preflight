@@ -580,6 +580,7 @@ func configuredChecks(cfg *config.PreflightConfig, rootDir string, ignoreMap map
 
 	// === Legal & Compliance ===
 	enabledChecks = append(enabledChecks, checks.LegalPagesCheck{})
+	enabledChecks = append(enabledChecks, checks.SupportPageCheck{})
 
 	// === Web Standard Files ===
 	enabledChecks = append(enabledChecks, checks.FaviconCheck{})

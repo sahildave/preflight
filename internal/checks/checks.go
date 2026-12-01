@@ -137,6 +137,7 @@ var Registry = []Check{
 	HumansTxtCheck{},
 	WWWRedirectCheck{},
 	LegalPagesCheck{},
+	SupportPageCheck{},
 	IndexNowCheck{},
 	// Cookie Consent checks
 	CookieConsentJSCheck,

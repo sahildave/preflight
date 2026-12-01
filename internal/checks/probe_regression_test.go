@@ -236,6 +236,7 @@ func TestUnansweringHostIsInconclusiveEverywhere(t *testing.T) {
 	checksUnderTest := []Check{
 		RobotsTxtCheck{}, SitemapCheck{}, LLMsTxtCheck{}, IndexNowCheck{},
 		ErrorPagesCheck{}, FaviconCheck{}, HealthCheck{}, SecurityHeadersCheck{}, LegalPagesCheck{},
+		SupportPageCheck{},
 	}
 	withIndexNow := func(ctx Context) Context {
 		ctx.Config.Checks.IndexNow = &config.IndexNowConfig{Enabled: true, Key: indexNowKey}

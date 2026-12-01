@@ -87,7 +87,7 @@ var publishMessageChecks = map[string]bool{
 	"seo_meta": true, "canonical": true, "structured_data": true, "og_twitter": true,
 	"viewport": true, "lang": true, "security_headers": true, "ssl": true,
 	"www_redirect": true, "email_auth": true, "debug_statements": true,
-	"error_pages": true, "image_optimization": true, "legal_pages": true,
+	"error_pages": true, "image_optimization": true, "legal_pages": true, "support_page": true,
 	"favicon": true, "robots_txt": true, "sitemap": true, "llms_txt": true,
 	"ads_txt": true, "humans_txt": true, "license": true,
 }

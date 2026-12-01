@@ -118,7 +118,7 @@ Preflight is fully usable from the command line with no account. The optional da
 ### What publishing sends
 
 - Each check's ID, title, status (passed, skipped, inconclusive, severity), and the summary counts.
-- The real message for checks whose messages are built from fixed text, counts, repo-relative paths, DNS names, or public page content: the SEO and social checks, `security_headers`, `ssl`, `www_redirect`, `email_auth`, `debug_statements`, `error_pages`, `image_optimization`, `legal_pages`, and the web standard file checks. `debug_statements` and `image_optimization` include up to five findings (file and line, or file and size).
+- The real message for checks whose messages are built from fixed text, counts, repo-relative paths, DNS names, or public page content: the SEO and social checks, `security_headers`, `ssl`, `www_redirect`, `email_auth`, `debug_statements`, `error_pages`, `image_optimization`, `legal_pages`, `support_page`, and the web standard file checks. `debug_statements` and `image_optimization` include up to five findings (file and line, or file and size).
 - Before sending, those messages are scrubbed: the configured staging and production URLs are cut to their origins, and the IndexNow key, the Stripe webhook URL, the `seoMeta` layout path, and the env file names are removed, as are URL credentials, query strings, and fragments.
 - A generic message for everything else: `secrets`, `vulnerability`, `env_parity`, `health_endpoint`, `stripe`, `index_now`, every service check, and any "Check failed:" error.
 - A redacted `preflight.yml`: project name, stack, URL origins, service declarations, and which checks are enabled. The IndexNow key, Stripe webhook URL, secrets allowlist, env file names, health path, layout path, and ignore list are dropped.
@@ -395,7 +395,7 @@ other lines in the same file.
 `vulnerability`, `debug_statements`, `error_pages`, `image_optimization`
 
 **Legal & Compliance:**
-`legal_pages`
+`legal_pages`, `support_page`
 
 **Web Standard Files:**
 `favicon`, `robots_txt`, `sitemap`, `llms_txt`, `ads_txt` (opt-in), `humans_txt` (opt-in), `license` (opt-in)
