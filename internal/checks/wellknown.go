@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net/url"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -28,6 +29,9 @@ type wellKnownFile struct {
 	// parents also asks production's parent domain(s), for a file that
 	// legitimately lives on the organization's main site.
 	parents bool
+	// hostRoot asks for the file at the host root even when the configured
+	// URL has a path: crawlers read robots.txt only there (RFC 9309).
+	hostRoot bool
 	// valid reports whether a body is this kind of file. A 200 is not
 	// enough: soft 404s, JSON error bodies, and SPA shells all answer 200.
 	valid func(body []byte) bool
@@ -42,6 +46,7 @@ var (
 		name:        "robots.txt",
 		staticNames: []string{"robots.txt"},
 		urlPaths:    []string{"/robots.txt"},
+		hostRoot:    true,
 		valid:       validRobotsTxt,
 	}
 	sitemapFile = wellKnownFile{
@@ -261,6 +266,11 @@ func (f wellKnownFile) probe(ctx Context) liveFile {
 // that served it, or else the most telling of the others: a conclusive miss
 // over an answer that could not be used.
 func (f wellKnownFile) firstAnswer(ctx Context, baseURL string) fileAnswer {
+	if f.hostRoot {
+		if u, err := url.Parse(baseURL); err == nil && u.Host != "" {
+			baseURL = u.Scheme + "://" + u.Host
+		}
+	}
 	var miss, unusable fileAnswer
 	for _, urlPath := range f.urlPaths {
 		answer := f.fetchFile(ctx, baseURL, urlPath)

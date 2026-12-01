@@ -355,3 +355,17 @@ func TestWellKnownTextFileOnAVaryingTextCatchAll(t *testing.T) {
 		t.Errorf("llms_txt passed on a varying text catch-all: %q", res.Message)
 	}
 }
+
+// Crawlers read robots.txt only at the host root (RFC 9309), so a site
+// deployed under a path is covered by the host's robots.txt.
+func TestRobotsTxtAtHostRootForSubpathSite(t *testing.T) {
+	url, client := filesServer(t, map[string][2]string{
+		"/robots.txt": {"text/plain", goodRobots},
+		"/futari/":    {"text/html", "<html></html>"},
+	})
+	ctx := scanContext(t, t.TempDir(), url+"/futari", client)
+	res, _ := RobotsTxtCheck{}.Run(ctx)
+	if !res.Passed || !strings.Contains(res.Message, "served at "+url+"/robots.txt") {
+		t.Errorf("passed=%v msg=%q", res.Passed, res.Message)
+	}
+}
